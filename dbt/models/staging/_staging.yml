@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_prices
+    description: "Hourly German day-ahead electricity prices, cleaned and typed."
+    columns:
+      - name: start_ts
+        data_tests:
+          - unique
+          - not_null
+      - name: price_eur_mwh
+        data_tests:
+          - not_null
+
+  - name: stg_weather
+    description: "Hourly weather for Berlin, with clear names and units."
+    columns:
+      - name: hour_utc
+        data_tests:
+          - not_null
+      - name: latitude
+        data_tests:
+          - not_null
+      - name: longitude
+        data_tests:
+          - not_null
