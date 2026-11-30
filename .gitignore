@@ -230,3 +230,4 @@ dbt/dbt_packages/
 dbt/logs/
 .prefect/
 .vscode/
+.user.yml
