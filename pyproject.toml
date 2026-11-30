@@ -10,8 +10,11 @@ requires-python = ">=3.11"
 dependencies = [
     "requests",
     "psycopg[binary]",
-    "python-dotenv",
+    "python-dotenv[cli]",
+    "dbt-core>=1.11,<1.13",
+    "dbt-postgres>=1.10,<2",
 ]
+
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
