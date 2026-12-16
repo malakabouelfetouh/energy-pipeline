@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: mart_hourly_price_weather
+    description: "One row per hour with the German day-ahead price and Berlin weather."
+    columns:
+      - name: hour_utc
+        data_tests:
+          - unique
+          - not_null
+      - name: price_eur_mwh
+        data_tests:
+          - not_null
+
+  - name: mart_daily_summary
+    description: "One row per UTC day: price statistics, negative-price hours and average weather."
+    columns:
+      - name: day_utc
+        data_tests:
+          - unique
+          - not_null
