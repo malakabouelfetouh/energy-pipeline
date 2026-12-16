@@ -66,9 +66,20 @@ def load_weather(
     return len(records)
 
 
-if __name__ == "__main__":
-    end = datetime.now(UTC)
-    start = end - timedelta(days=3)
-    print("prices loaded:", load_prices(fetch_prices(start, end)))
-    weather = fetch_weather(BERLIN_LAT, BERLIN_LON, "2026-11-01", "2026-11-07")
+def run(
+    days: int = 14, lag_days: int = 5
+) -> None:  # load prices for weather for the same window, ending lag_days ago
+
+    today = datetime.now(UTC).replace(hour=0, minute=0, second=0, microsecond=0)
+    end = today - timedelta(days=lag_days)
+    start = end - timedelta(days=days)
+    prices = fetch_prices(start, end)
+    weather = fetch_weather(
+        BERLIN_LAT, BERLIN_LON, start.date().isoformat(), end.date().isoformat()
+    )
+    print("prices loaded:", load_prices(prices))
     print("weather loaded:", load_weather(weather))
+
+
+if __name__ == "__main__":
+    run()
